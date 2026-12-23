@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { basename, extname } from 'node:path';
 
 export const DEFAULT_API = 'https://einvoicelint.com';
-export const PACKAGE_VERSION = '0.1.0';
+export const PACKAGE_VERSION = '0.1.1';
 const USER_AGENT = `einvoicelint-mcp/${PACKAGE_VERSION}`;
 const SUPPORTED_LANGS = new Set(['en', 'de', 'fr']);
 

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.einvoicelint/mcp",
+  "title": "EInvoiceLint MCP Server",
+  "description": "Validate EU e-invoices (XRechnung, ZUGFeRD, Factur-X, Peppol BIS 3, SPFE) via KoSIT + Mustang.",
+  "websiteUrl": "https://einvoicelint.com/mcp",
+  "repository": {
+    "url": "https://github.com/einvoicelint/mcp",
+    "source": "github"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@einvoicelint/mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "EINVOICELINT_API_KEY",
+          "description": "Optional Bearer token for 100 free checks/month or paid CI quotas.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "EINVOICELINT_API_URL",
+          "description": "Optional API base URL (default: https://einvoicelint.com).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
