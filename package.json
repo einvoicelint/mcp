@@ -1,0 +1,43 @@
+{
+  "name": "@einvoicelint/mcp",
+  "version": "0.1.0",
+  "description": "MCP server for validating XRechnung, ZUGFeRD, Factur-X, Peppol BIS 3 and EN 16931 e-invoices (XML and PDF/A-3) via KoSIT + Mustang with human-readable error explanations and XML fix snippets.",
+  "type": "module",
+  "bin": {
+    "einvoicelint-mcp": "bin/einvoicelint-mcp.mjs"
+  },
+  "files": [
+    "bin",
+    "lib.mjs",
+    "server.mjs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "xrechnung",
+    "zugferd",
+    "factur-x",
+    "en16931",
+    "peppol",
+    "e-invoice",
+    "e-rechnung",
+    "kosit",
+    "mustang",
+    "schematron",
+    "validator"
+  ],
+  "homepage": "https://einvoicelint.com/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/einvoicelint/mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/einvoicelint/mcp/issues"
+  },
+  "license": "MIT"
+}
