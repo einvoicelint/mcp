@@ -1,7 +1,7 @@
 # `@einvoicelint/mcp`
 
 [![einvoicelint/mcp MCP server](https://glama.ai/mcp/servers/einvoicelint/mcp/badges/score.svg)](https://glama.ai/mcp/servers/einvoicelint/mcp)
-[![EInvoiceLint MCP server](https://mcprush.com/badge/einvoicelint-mcp/card.svg)](https://mcprush.com/to/einvoicelint-mcp?ref=badge)
+[![EInvoiceLint MCP server](https://mcprush.com/badge/einvoicelint-mcp/compact.svg)](https://mcprush.com/to/einvoicelint-mcp?ref=badge)
 [![npm version](https://img.shields.io/npm/v/@einvoicelint/mcp)](https://www.npmjs.com/package/@einvoicelint/mcp)
 
 Zero-dependency **MCP (Model Context Protocol)** server for [EInvoiceLint](https://einvoicelint.com/mcp) ([npm](https://www.npmjs.com/package/@einvoicelint/mcp)). Lets Cursor, Claude Code, Claude Desktop, VS Code, and Antigravity validate **XRechnung**, **ZUGFeRD**, **Factur-X**, **Peppol BIS 3**, **Spain SPFE**, and **EN 16931** e-invoices (XML and PDF/A-3) via **KoSIT + Mustang** and inspect human-readable rule explanations with UBL/CII XML fix snippets.
