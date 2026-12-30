@@ -4,6 +4,9 @@
   "mcpName": "io.github.einvoicelint/mcp",
   "description": "MCP server for validating XRechnung, ZUGFeRD, Factur-X, Peppol BIS 3 and EN 16931 e-invoices (XML and PDF/A-3) via KoSIT + Mustang with human-readable error explanations and XML fix snippets.",
   "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
   "bin": {
     "einvoicelint-mcp": "bin/einvoicelint-mcp.mjs"
   },
@@ -11,6 +14,7 @@
     "bin",
     "lib.mjs",
     "server.mjs",
+    "tool-input.mjs",
     "README.md"
   ],
   "engines": {

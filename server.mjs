@@ -1,4 +1,5 @@
 import { createInterface } from 'node:readline';
+import { readToolArguments } from './tool-input.mjs';
 import {
   DEFAULT_API,
   PACKAGE_VERSION,
@@ -17,11 +18,24 @@ import {
 const PROTOCOL_VERSIONS = new Set(['2025-06-18', '2025-03-26', '2024-11-05']);
 const DEFAULT_PROTOCOL_VERSION = '2024-11-05';
 
+const READ_ONLY_ANNOTATIONS = {
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false,
+};
+
 export const TOOLS = [
   {
     name: 'validate_invoice',
     description:
-      'Validate an EU e-invoice (XRechnung, ZUGFeRD, Factur-X, Peppol BIS 3, or EN 16931) in XML or PDF/A-3 format using KoSIT and Mustang. Returns structured findings with rule codes, human-readable explanations, fix hints, and documentation links.',
+      'Send the selected EU e-invoice (XML or PDF/A-3) to the EInvoiceLint API for KoSIT/Mustang validation. Returns findings and fix hints. Each execution consumes one validation from the applicable quota; retrying consumes another. Does not modify the invoice.',
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: false,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -39,7 +53,7 @@ export const TOOLS = [
         },
         rules: {
           type: 'string',
-          description: 'Optional pinned rules version (X-Rules-Version header; requires a Pro API key).',
+          description: 'Optional pinned rules version, or "next" to also check Peppol UBL invoices against the upcoming release without changing the verdict (X-Rules-Version header; requires a Pro API key).',
         },
         lang: {
           type: 'string',
@@ -54,6 +68,7 @@ export const TOOLS = [
     name: 'explain_error',
     description:
       'Look up a specific e-invoice validation rule or error code (for example BR-DE-15, BR-CO-13, BR-FR-05, PEPPOL-EN16931-R008, PDFA3-CONFORMANCE) and return its meaning, common cause, fix steps, and UBL/CII XML snippets.',
+    annotations: READ_ONLY_ANNOTATIONS,
     inputSchema: {
       type: 'object',
       properties: {
@@ -75,6 +90,7 @@ export const TOOLS = [
     name: 'search_errors',
     description:
       'Search the EinvoiceLint catalog of XRechnung, ZUGFeRD, Factur-X, Peppol, EN 16931, and PDF/A-3 validation rules by keyword, standard, or layer.',
+    annotations: READ_ONLY_ANNOTATIONS,
     inputSchema: {
       type: 'object',
       properties: {
@@ -110,6 +126,7 @@ export const TOOLS = [
     name: 'check_quota',
     description:
       'Check the plan and remaining monthly quota for the API key configured via EINVOICELINT_API_KEY.',
+    annotations: READ_ONLY_ANNOTATIONS,
     inputSchema: {
       type: 'object',
       properties: {},
@@ -126,7 +143,10 @@ function toolResult(text, { isError = false } = {}) {
 }
 
 export async function callTool(name, rawArgs = {}, options = {}) {
-  const args = rawArgs && typeof rawArgs === 'object' && !Array.isArray(rawArgs) ? rawArgs : {};
+  const tool = TOOLS.find((entry) => entry.name === name);
+  if (!tool) return toolResult(`Unknown tool: ${name}`, { isError: true });
+  const { args, error } = readToolArguments(tool, rawArgs);
+  if (error) return toolResult(`Error: ${error}`, { isError: true });
   const api = normalizeApi(options.api ?? process.env.EINVOICELINT_API_URL ?? DEFAULT_API);
   const key = options.key ?? process.env.EINVOICELINT_API_KEY ?? '';
   const fetchImpl = options.fetchImpl ?? fetch;
@@ -228,7 +248,7 @@ export async function handleRequest(message, options = {}) {
     if (typeof toolName !== 'string' || !toolName) {
       return { jsonrpc: '2.0', id, error: { code: -32602, message: 'Missing tool name' } };
     }
-    const result = await callTool(toolName, params?.arguments || {}, options);
+    const result = await callTool(toolName, params?.arguments, options);
     return { jsonrpc: '2.0', id, result };
   }
 

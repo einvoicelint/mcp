@@ -214,15 +214,29 @@ export function formatValidationReport(report, { lang = 'en', api = DEFAULT_API 
   const format = report?.format || 'unknown';
   const engines = Array.isArray(report?.enginesUsed) && report.enginesUsed.length ? ` | engines: ${report.enginesUsed.join(', ')}` : '';
   const rulesVersion = report?.rulesVersion ? ` | rules: ${report.rulesVersion}` : '';
-  const statusLine = report?.degraded ? 'INCOMPLETE (FALLBACK ENGINE)' : isValid ? 'VALID' : 'INVALID';
+  const notVerified = report?.verification?.complete === false
+    ? report.verification.unverified.map(({ layer, reason }) => `${layer} (${reason})`).join(', ')
+    : '';
+  if (report?.status === 'unsupported_format') return 'UNSUPPORTED FORMAT — ' + format + ' (not verified)';
+  const statusLine = report?.degraded ? 'INCOMPLETE (FALLBACK ENGINE)' : isValid ? `VALID${notVerified ? ', NOT FULLY VERIFIED' : ''}` : 'INVALID';
 
   const lines = [
     `${isValid && !report?.degraded ? 'PASS' : 'FAIL'} — ${statusLine} (${format}${engines}${rulesVersion})`,
     `Summary: ${errors} error(s), ${warnings} warning(s)`,
   ];
 
+  if (notVerified) lines.push(`Not verified: ${notVerified}`);
+
   if (report?.degraded) {
     lines.push('Warning: Official validation engine was temporarily unavailable; fallback checks only. Retry for a full KoSIT/Mustang verdict.');
+  }
+
+  const next = report?.nextRules;
+  if (next) {
+    const label = `Upcoming rules: ${next.name} ${next.version} (mandatory from ${next.mandatoryFrom})`;
+    lines.push(next.valid === null ? `${label}: ${next.status} — ${next.reason}` : `${label}: ${next.valid ? 'PASS' : 'FAIL'}`);
+    if (next.newErrors?.length) lines.push(`  new errors: ${next.newErrors.join(', ')}`);
+    if (next.resolvedErrors?.length) lines.push(`  no longer errors: ${next.resolvedErrors.join(', ')}`);
   }
 
   const findings = Array.isArray(report?.findings) ? report.findings : [];
