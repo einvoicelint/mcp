@@ -4,6 +4,23 @@
   "title": "EInvoiceLint MCP Server",
   "description": "Validate EU e-invoices (XRechnung, ZUGFeRD, Factur-X, Peppol BIS 3, SPFE) via KoSIT + Mustang.",
   "websiteUrl": "https://einvoicelint.com/mcp",
+  "icons": [
+    {
+      "src": "https://einvoicelint.com/public/logo-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://einvoicelint.com/public/favicon-96.png",
+      "mimeType": "image/png",
+      "sizes": ["96x96"]
+    },
+    {
+      "src": "https://einvoicelint.com/public/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/einvoicelint/mcp",
     "source": "github"

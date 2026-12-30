@@ -1,3 +1,9 @@
+<p>
+  <a href="https://einvoicelint.com/mcp">
+    <img src="https://einvoicelint.com/public/logo-512.png" alt="EInvoiceLint" width="56" height="56" />
+  </a>
+</p>
+
 # `@einvoicelint/mcp`
 
 [![einvoicelint/mcp MCP server](https://glama.ai/mcp/servers/einvoicelint/mcp/badges/score.svg)](https://glama.ai/mcp/servers/einvoicelint/mcp)
